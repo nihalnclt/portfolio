@@ -24,6 +24,17 @@ export const projects: ProjectType[] = [
     featured: true,
   },
   {
+    id: 6,
+    name: "SpiderMail.app",
+    iconSrc: "/images/projects/spidermail.svg",
+    description:
+      "Native Mac mail client that connects only to your mail server, encrypts your mail on disk and logs every connection it makes. Free and open source.",
+    url: "https://spidermail.app",
+    badge: { label: "Live", tone: "emerald" },
+    tags: ["macOS"],
+    featured: true,
+  },
+  {
     id: 3,
     name: "Trippay",
     iconSrc: "/images/projects/trippay.png",
@@ -44,6 +55,19 @@ export const projects: ProjectType[] = [
     badge: { label: "Building", tone: "amber" },
     tags: ["Expo", "Fastify"],
     featured: true,
+  },
+  {
+    id: 7,
+    name: "X Auto Follow",
+    iconSrc: "/images/projects/auto-follow.png",
+    description:
+      "Free Chrome extension that follows or unfollows X accounts from your own signed-in browser, at a random interval with a daily limit.",
+    url: "/x-autofollow",
+    badge: { label: "Building", tone: "amber" },
+    tagline: "Follow and unfollow on X, paced",
+    tags: ["Chrome extension"],
+    featured: true,
+    small: true,
   },
   {
     id: 4,

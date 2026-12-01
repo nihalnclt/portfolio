@@ -13,7 +13,7 @@ export default function Home() {
   const taglineParts = siteConfig.tagline.split(" | ");
   const recentPosts = getAllPosts().slice(0, 4);
   const featured = projects.filter((project) => project.featured);
-  const bigProjects = featured.filter((project) => !project.small).slice(0, 4);
+  const bigProjects = featured.filter((project) => !project.small).slice(0, 6);
   const smallProjects = featured.filter((project) => project.small);
 
   return (
@@ -86,10 +86,13 @@ export default function Home() {
         </div>
         {/* Smaller projects as compact tiles in a row below; new ones fill in beside them */}
         {smallProjects.length > 0 && (
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {smallProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} compact />
-            ))}
+          <div className="mt-8">
+            <h3 className="mb-4 text-[12px] uppercase tracking-[0.16em] text-faint">More projects</h3>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {smallProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} compact />
+              ))}
+            </div>
           </div>
         )}
       </Section>
