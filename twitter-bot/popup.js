@@ -85,13 +85,13 @@ function render(state, fillInputs) {
   const acct = state.account;
   $('acctOut').hidden = !!acct;
   $('acctIn').hidden = !acct;
-  $('proBadge').hidden = !acct?.pro;
+  $('proBadge').hidden = !CONFIG.PAYMENTS || !acct?.pro;
   if (acct) {
     $('acctEmail').textContent = acct.email;
     $('isFree').hidden = acct.pro;
     $('isPro').hidden = !acct.pro;
   }
-  const limited = !acct?.pro && state.settings.dailyCap > CONFIG.FREE_DAILY;
+  const limited = CONFIG.PAYMENTS && !acct?.pro && state.settings.dailyCap > CONFIG.FREE_DAILY;
   $('capNote').hidden = !limited;
   $('capNote').textContent = `Free plan: capped at ${CONFIG.FREE_DAILY} per day. Upgrade in the Pro tab to use your full limit.`;
 
@@ -215,6 +215,8 @@ for (const r of document.querySelectorAll('input[name=active]')) {
 $('dash').addEventListener('click', openDashboard);
 
 // ---------- Pro tab ----------
+// With payments off there is nothing to buy: drop the tab. Its pane stays in the page, unreachable.
+if (!CONFIG.PAYMENTS) document.querySelector('.tabs button[data-pane=pro]').remove();
 const ERRORS = {
   not_configured: 'Purchases are not set up yet.',
   not_signed_in: 'Sign in with Google first.',
@@ -252,6 +254,6 @@ chrome.storage.onChanged.addListener(async () => render(await loadState(), false
 loadState().then((s) => {
   render(s, true);
   // Signed in but not Pro: quietly re-check, in case a purchase just completed.
-  if (s.account && !s.account.pro && CONFIG.API_BASE) send('refresh').then(async () => render(await loadState(), false));
+  if (CONFIG.PAYMENTS && s.account && !s.account.pro && CONFIG.API_BASE) send('refresh').then(async () => render(await loadState(), false));
   if (s.mode === 'unfollow') showPane('unfollow');
 });

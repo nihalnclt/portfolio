@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
-import { createCheckoutUrl, hasPro, rateLimited, readSession } from "@/lib/autofollow";
+import { PAYMENTS_ENABLED, createCheckoutUrl, hasPro, rateLimited, readSession } from "@/lib/autofollow";
 
 export const dynamic = "force-dynamic";
 
 // POST with Authorization: Bearer <session> -> {url}
 export async function POST(request: Request) {
+  if (!PAYMENTS_ENABLED) return NextResponse.json({ error: "payments_disabled" }, { status: 503 });
   if (rateLimited(request, "checkout", 5)) {
     return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }

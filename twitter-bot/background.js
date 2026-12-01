@@ -277,8 +277,14 @@ async function actNext(mode, attempted, onlyNonFollowers, filters, pickOnly) {
 
     const before = window.scrollY;
     window.scrollBy(0, window.innerHeight * 0.8);
+    if (stuck > 0) {
+      // At the bottom with nothing new: move up and back down so X notices and loads more.
+      window.scrollBy(0, -window.innerHeight);
+      await sleep(400);
+      window.scrollTo(0, document.documentElement.scrollHeight);
+    }
     await sleep(1500);
-    stuck = window.scrollY === before ? stuck + 1 : 0;
+    stuck =window.scrollY === before ? stuck + 1 : 0;
     if (stuck >= 5) return { status: sawCells ? 'list_end' : 'no_users_found' };
   }
   // Scrolled a long way without a match; the tab keeps its position for the next run.
@@ -387,13 +393,34 @@ async function runAction(state) {
   const tabId = await openTab(url);
   const days = state.mode === 'follow' ? Number(state.filters.activeDays) || 0 : 0;
   const attempted = [...(state.mode === 'unfollow' ? state.attemptedUnfollow : state.attempted)];
-  const next = async () => {
+  const look = async () => {
     const [out] = await chrome.scripting.executeScript({
       target: { tabId },
       func: actNext,
       args: [state.mode, attempted, state.onlyNonFollowers, state.filters, days > 0],
     });
     return out?.result || { status: 'error' };
+  };
+  const next = async () => {
+    const res = await look();
+    if (res.status !== 'list_end' && res.status !== 'no_users_found') return res;
+    // X only loads more rows while its tab is showing. Before believing the list is over,
+    // bring the worker tab to the front of its window for a moment and look again.
+    try {
+      const tab = await chrome.tabs.get(tabId);
+      if (tab.active) return res;
+      const [prev] = await chrome.tabs.query({ active: true, windowId: tab.windowId });
+      await addLog('', 'showing_tab_to_load_more');
+      await chrome.tabs.update(tabId, { active: true });
+      try {
+        await new Promise((r) => setTimeout(r, 1500));
+        return await look();
+      } finally {
+        if (prev) await chrome.tabs.update(prev.id, { active: true }).catch(() => {});
+      }
+    } catch {
+      return res;
+    }
   };
   if (days <= 0) return next();
 
@@ -432,7 +459,7 @@ async function tick() {
     if (dayCount >= cap) {
       const midnight = new Date();
       midnight.setHours(24, 5, 0, 0);
-      const onFree = !state.account?.pro && cap === CONFIG.FREE_DAILY;
+      const onFree = CONFIG.PAYMENTS && !state.account?.pro && cap === CONFIG.FREE_DAILY;
       await addLog('', onFree ? 'free_plan_limit_reached' : 'daily_limit_reached');
       await schedule((midnight - Date.now()) / 60000);
       return;
@@ -498,6 +525,24 @@ chrome.alarms.onAlarm.addListener((a) => {
   if (a.name === ALARM) tick();
 });
 
+// A run is "running" in storage, but its timer lives in chrome.alarms, which is wiped when the
+// extension is reloaded or updated and is not guaranteed across a browser restart. Without this
+// the pages keep saying "running" while nothing ever fires.
+async function ensureAlarm() {
+  const { running } = await getState();
+  if (!running || busy) return;
+  if (await chrome.alarms.get(ALARM)) return;
+  await addLog('', 'resumed_after_restart');
+  await schedule(0.5);
+}
+chrome.runtime.onStartup.addListener(async () => {
+  // Tab ids do not survive a browser restart and could now point at one of the user's own tabs.
+  await set({ tabId: null });
+  await ensureAlarm();
+});
+chrome.runtime.onInstalled.addListener(ensureAlarm);
+ensureAlarm();
+
 // ---------- Account and Pro licence ----------
 
 async function api(path, { method = 'GET', session, body } = {}) {
@@ -514,7 +559,7 @@ async function api(path, { method = 'GET', session, body } = {}) {
 }
 
 function requireConfig() {
-  if (!CONFIG.API_BASE || !CONFIG.GOOGLE_CLIENT_ID) throw new Error('not_configured');
+  if (!CONFIG.PAYMENTS || !CONFIG.API_BASE || !CONFIG.GOOGLE_CLIENT_ID) throw new Error('not_configured');
 }
 
 // Google sign-in. Runs here, not in the popup, because the popup closes when the Google window opens.

@@ -77,7 +77,7 @@ function queueText() {
 }
 
 function render() {
-  $('proBadge').hidden = !state.account?.pro;
+  $('proBadge').hidden = !CONFIG.PAYMENTS || !state.account?.pro;
   const unfollow = state.mode === 'unfollow';
   const src = unfollow ? null : state.sources[state.sourceIndex] || state.sources[0] || null;
   const search = src && src.kind === 'search' ? src.q : '';

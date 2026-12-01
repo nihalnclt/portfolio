@@ -1,18 +1,16 @@
 {
   "manifest_version": 3,
   "name": "X Auto Follow",
-  "version": "0.3.0",
-  "description": "Follows the followers or following list of a given X account from your own logged-in session, at a random interval with a daily limit.",
+  "version": "0.4.0",
+  "description": "Follow or unfollow X accounts from your own signed-in browser, at a random interval with a daily limit you set. Free, no account.",
   "permissions": [
     "storage",
     "alarms",
     "tabs",
-    "scripting",
-    "identity"
+    "scripting"
   ],
   "host_permissions": [
-    "https://x.com/*",
-    "https://nihaln.com/*"
+    "https://x.com/*"
   ],
   "background": {
     "service_worker": "background.js"

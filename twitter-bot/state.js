@@ -2,6 +2,7 @@
 const DEFAULTS = { minMin: 8, maxMin: 14, dailyCap: 80, batchSize: 6, cooldownMin: 10, errorPauseMin: 30 };
 
 const send = (type) => chrome.runtime.sendMessage({ type });
+const today = () => new Date().toLocaleDateString('en-CA'); // local YYYY-MM-DD, same as background.js
 
 // Read state straight from storage so pages never depend on the
 // background worker being awake or up to date.
@@ -32,8 +33,10 @@ async function loadState() {
     profile: s.profile || null,
     settings,
     running: !!s.running,
-    dayCount: s.dayCount || 0,
-    log: s.log || [],
+    // The stored count belongs to the day it was made on; the worker only resets it on its next action.
+    dayCount: s.day === today() ? s.dayCount || 0 : 0,
+    // One malformed entry must not blank the whole activity list.
+    log: (Array.isArray(s.log) ? s.log : []).filter((e) => e && typeof e.status === 'string' && typeof (e.handle ?? '') === 'string'),
     nextAt: s.nextAt || 0,
   };
 }
@@ -49,3 +52,6 @@ async function openDashboard() {
     await chrome.tabs.create({ url });
   }
 }
+
+// Wake the background worker whenever a page opens, so it can repair a run whose timer was lost.
+chrome.runtime.sendMessage({ type: 'ping' }).catch(() => {});

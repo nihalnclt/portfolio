@@ -9,6 +9,10 @@ function env(name: string): string {
   return v;
 }
 
+// Payments are switched off for now: Auto Follow is free for everyone and the checkout
+// route refuses to create purchases. Set to true to sell Pro again.
+export const PAYMENTS_ENABLED = false;
+
 const CREEM_BASE = () =>
   process.env.CREEM_ENV === "production" ? "https://api.creem.io" : "https://test-api.creem.io";
 

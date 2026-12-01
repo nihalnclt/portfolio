@@ -208,3 +208,20 @@ still uses the old path keeps working. Earlier sections of this file show the ol
   terms and conditions. Auto Follow fits both. Nothing was submitted to the live account,
   which also carries macroom.app and webyz.io. The Add domain form also requires terms of
   service, a privacy notice and a refund policy on the site; none exist for Auto Follow.
+
+## Payments switched off, free for everyone, 2026-12-01
+
+- Owner asked to disable all payments for now and publish to the Chrome Web Store.
+- Extension v0.4.0: `CONFIG.PAYMENTS` is `false` in `config.js`. Everyone gets up to 400 per
+  day, the Pro tab is removed from the popup, and sign-in, licence and checkout calls are
+  refused. The `identity` permission and the `https://nihaln.com/*` host permission were
+  removed from the manifest so the store review sees only what is used. Re-enabling payments
+  needs the flag, both permissions and the Pro tab back.
+- Server: `PAYMENTS_ENABLED` is `false` in `src/lib/autofollow.ts`; `POST /checkout` answers
+  503 `payments_disabled`. The sign-in and licence routes are unchanged.
+- `/x-autofollow`, the terms and the privacy notice now describe a free extension with no
+  account. The install button shows "Coming soon" until `STORE_URL` is set in the page.
+- `pack.py` builds the store zip into `dist/` (git-ignored) without the manifest `key`.
+  `STORE.md` holds the listing text and permission justifications.
+- Not done: the store submission itself, screenshots and promo tile. v0.4.0 has not been
+  loaded in Chrome.

@@ -12,6 +12,10 @@ const CONFIG = {
   // https://<extension-id>.chromiumapp.org/
   GOOGLE_CLIENT_ID: '1024728485798-5sd4ckok1oaq9gcf7r515hoq3fpeaf8b.apps.googleusercontent.com',
 
+  // Payments are switched off for now: everyone gets the full limit, and the Pro tab,
+  // Google sign-in and checkout are hidden. To bring them back set this to true and restore
+  // the "identity" permission and the "https://nihaln.com/*" host permission in manifest.json.
+  PAYMENTS: false,
 
   FREE_DAILY: 10, // follows + unfollows per day on the Free plan
   PRO_DAILY: 400,
@@ -20,5 +24,6 @@ const CONFIG = {
 
 // The daily limit actually applied: the user's own setting, capped by their plan.
 function effectiveCap(settings, account) {
-  return Math.min(settings.dailyCap, account && account.pro ? CONFIG.PRO_DAILY : CONFIG.FREE_DAILY);
+  const full = !CONFIG.PAYMENTS || (account && account.pro);
+  return Math.min(settings.dailyCap, full ? CONFIG.PRO_DAILY : CONFIG.FREE_DAILY);
 }

@@ -1,9 +1,9 @@
 ---
 title: "Auto Follow Privacy Notice"
-description: "What the Auto Follow extension and its purchase server collect, what stays in your browser, and who processes payments."
+description: "What the Auto Follow extension stores, what stays in your browser, and what the website receives."
 ---
 
-Effective date: 18 November 2026
+Effective date: 1 December 2026
 
 Auto Follow is a Chrome extension made by Nihal N ("we"). This notice explains
 what it collects, what stays on your device, and what you can do about it.
@@ -23,23 +23,18 @@ activity log to our server.
 
 ## What we receive
 
-**If you sign in with Google.** Sign-in is only needed to buy or restore Pro.
-Google gives the extension a sign-in token, which our server checks with
-Google. From it we read your email address and nothing else. The server then
-gives the extension a signed session so it can ask whether your email has Pro.
+The extension is free and has no account. It does not ask you to sign in, it
+takes no payment, and it does not contact our server. It only talks to x.com,
+in your own signed-in session.
 
-**If you buy Pro.** Creem, our reseller and Merchant of Record, takes the
-payment. We never see your card details. Creem holds your email, billing
-country and purchase record. When the extension asks, our server asks Creem
-whether your email has a paid, unrefunded Pro purchase.
+**Website.** When you visit the Auto Follow pages on nihaln.com, our server and
+our hosting and network providers keep short-term logs of requests, including
+IP address, to run and protect the site. The pages use privacy-friendly website
+analytics that count page views.
 
-**Technical data.** Our server and our hosting and network providers keep
-short-term logs of requests, including IP address, to run and protect the
-service. The checkout and information pages on nihaln.com use privacy-friendly
-website analytics that count page views.
-
-We do not keep a customer database of our own. Your Pro status is read from
-Creem each time.
+**Chrome Web Store.** If you install from the Chrome Web Store, Google handles
+the download under its own privacy policy. We see only the totals Google
+reports to developers, such as the number of installs.
 
 ## What we do not do
 
@@ -48,23 +43,19 @@ messages, your posts or your browsing on other sites.
 
 ## Who processes your data
 
-- **Google**, to confirm who you are when you sign in.
-- **Creem**, to take payment, issue receipts and handle tax and refunds.
-- **Hosting and network providers**, which run the server and deliver the site.
+- **Hosting and network providers**, which run the website and deliver it.
+- **Google**, which distributes the extension through the Chrome Web Store.
 
 ## How long it is kept
 
 Data in your browser stays until you clear it or remove the extension. Server
-logs are kept for a short period. Creem keeps purchase records for as long as
-tax and accounting law requires.
+logs are kept for a short period.
 
 ## Your choices
 
-- Sign out in the extension's Pro tab to remove the session from your browser.
 - Remove the extension to delete everything it stored locally.
 - Email us to ask what we hold about you or to ask for it to be deleted. We
-  reply within 30 days. Purchase records held by Creem are subject to Creem's
-  own retention rules.
+  reply within 30 days.
 
 ## Changes
 
