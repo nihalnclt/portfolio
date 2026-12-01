@@ -57,19 +57,6 @@ export const projects: ProjectType[] = [
     featured: true,
   },
   {
-    id: 7,
-    name: "X Auto Follow",
-    iconSrc: "/images/projects/auto-follow.png",
-    description:
-      "Free Chrome extension that follows or unfollows X accounts from your own signed-in browser, at a random interval with a daily limit.",
-    url: "/x-autofollow",
-    badge: { label: "Building", tone: "amber" },
-    tagline: "Follow and unfollow on X, paced",
-    tags: ["Chrome extension"],
-    featured: true,
-    small: true,
-  },
-  {
     id: 4,
     name: "Majlisunnoor",
     iconSrc: "/images/projects/majlisunnoor.png",

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { siteConfig } from "@/data/site";
 
 const links = [
@@ -6,8 +7,14 @@ const links = [
   { href: "/x-autofollow/privacy", label: "Privacy" },
 ];
 
+// The Auto Follow pages are hidden until the extension is published: every page under this
+// layout answers 404, and the project is off the projects list and the sitemap. Set to true
+// (and restore those two) to bring them back.
+const PAGES_PUBLIC = false;
+
 // Auto Follow has its own dark look, matching the extension, instead of the portfolio shell.
 export default function AutofollowLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  if (!PAGES_PUBLIC) notFound();
   return (
     <div className="flex min-h-screen flex-col bg-black text-[#e7e9ea] antialiased">
       <header>
